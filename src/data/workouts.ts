@@ -4,6 +4,7 @@ import { auth } from "@clerk/nextjs/server";
 import { TZDate } from "@date-fns/tz";
 import { addDays } from "date-fns";
 import { db } from "@/db";
+import { workouts } from "@/db/schema";
 
 async function requireUserId() {
   const { userId } = await auth();
@@ -46,3 +47,19 @@ export async function getWorkoutsForDate(day: string, timeZone: string) {
 }
 
 export type WorkoutWithDetails = Awaited<ReturnType<typeof getWorkoutsForDate>>[number];
+
+export type CreateWorkoutInput = {
+  name: string | null;
+  startedAt: Date;
+  notes: string | null;
+};
+
+/** Insert a workout owned by the signed-in user. The owner always comes from auth(). */
+export async function createWorkout(input: CreateWorkoutInput) {
+  const userId = await requireUserId();
+  const [workout] = await db
+    .insert(workouts)
+    .values({ ...input, userId })
+    .returning({ id: workouts.id });
+  return workout;
+}
