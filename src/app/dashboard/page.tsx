@@ -5,7 +5,10 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { TZDate } from "@date-fns/tz";
 import { format, isValid, parseISO } from "date-fns";
+import Link from "next/link";
+import { PlusIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import {
@@ -17,14 +20,21 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { getWorkoutsForDate } from "@/data/workouts";
-import DatePicker, { TZ_COOKIE } from "./date-picker";
+import { TZ_COOKIE } from "@/lib/time-zone";
+import DatePicker from "./date-picker";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 export default function DashboardPage({ searchParams }: { searchParams: SearchParams }) {
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 p-6">
-      <h1 className="text-2xl font-semibold">Your workouts</h1>
+      <div className="flex items-center justify-between gap-4">
+        <h1 className="text-2xl font-semibold">Your workouts</h1>
+        <Button nativeButton={false} render={<Link href="/dashboard/workout/new" />}>
+          <PlusIcon />
+          New workout
+        </Button>
+      </div>
       <Suspense fallback={<p className="text-muted-foreground text-sm">Loading your workouts…</p>}>
         <DashboardContent searchParams={searchParams} />
       </Suspense>

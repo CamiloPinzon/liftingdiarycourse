@@ -12,8 +12,7 @@ import { CalendarIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-
-export const TZ_COOKIE = "tz";
+import { TZ_COOKIE } from "@/lib/time-zone";
 
 export default function DatePicker({ date, timeZone }: { date: string; timeZone: string }) {
   const router = useRouter();
