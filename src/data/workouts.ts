@@ -3,6 +3,7 @@ import "server-only";
 import { auth } from "@clerk/nextjs/server";
 import { TZDate } from "@date-fns/tz";
 import { addDays } from "date-fns";
+import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { workouts } from "@/db/schema";
 
@@ -62,4 +63,33 @@ export async function createWorkout(input: CreateWorkoutInput) {
     .values({ ...input, userId })
     .returning({ id: workouts.id });
   return workout;
+}
+
+/** One of the signed-in user's workouts, or null if it doesn't exist or isn't theirs. */
+export async function getWorkoutById(id: string) {
+  const userId = await requireUserId();
+  const [workout] = await db
+    .select({
+      id: workouts.id,
+      name: workouts.name,
+      startedAt: workouts.startedAt,
+      notes: workouts.notes,
+    })
+    .from(workouts)
+    // Filter by BOTH id and owner: an id alone would leak other users' rows.
+    .where(and(eq(workouts.id, id), eq(workouts.userId, userId)));
+  return workout ?? null;
+}
+
+export type UpdateWorkoutInput = CreateWorkoutInput;
+
+/** Update a workout the signed-in user owns. Returns null when nothing matched (missing or not owned). */
+export async function updateWorkout(id: string, input: UpdateWorkoutInput) {
+  const userId = await requireUserId();
+  const [workout] = await db
+    .update(workouts)
+    .set(input)
+    .where(and(eq(workouts.id, id), eq(workouts.userId, userId)))
+    .returning({ id: workouts.id });
+  return workout ?? null;
 }

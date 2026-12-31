@@ -6,10 +6,17 @@ import { redirect } from "next/navigation";
 import { TZDate } from "@date-fns/tz";
 import { format, isValid, parseISO } from "date-fns";
 import Link from "next/link";
-import { PlusIcon } from "lucide-react";
+import { PencilIcon, PlusIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import {
   Table,
@@ -97,6 +104,17 @@ async function DashboardContent({ searchParams }: { searchParams: SearchParams }
                 {w.endedAt && ` – ${time(w.endedAt)}`}
                 {w.notes && ` · ${w.notes}`}
               </CardDescription>
+              <CardAction>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  nativeButton={false}
+                  render={<Link href={`/dashboard/workout/${w.id}`} />}
+                >
+                  <PencilIcon />
+                  Edit
+                </Button>
+              </CardAction>
             </CardHeader>
             <CardContent className="flex flex-col gap-4">
               {w.workoutExercises.map((we) => (
