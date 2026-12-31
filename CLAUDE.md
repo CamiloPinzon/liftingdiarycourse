@@ -14,21 +14,15 @@ No test framework is configured yet.
 
 Fresh Create Next App scaffold (Next.js 16.4.6, React 19.3, Tailwind CSS 4 via `@tailwindcss/turbopack`, TypeScript). Uses the App Router under `src/app/` (`layout.tsx`, `page.tsx`, `globals.css`). The `@/*` import alias maps to `src/*`.
 
-## UI standards
+## Code Generation Guidelines
 
-Read `docs/ui.md` before writing any UI code. Only shadcn/ui components may be used; custom components are NOT permitted.
+Always read the relevant documentation file in `docs/` before generating any code:
 
-## Data fetching standards
-
-Read `docs/fetching-data.md` before writing any code that reads data. All data is fetched in Server Components via Drizzle helpers in `src/data/` (no raw SQL, no route handlers or client-side fetching), and users may only access their own data.
-
-## Data mutation standards
-
-Read `docs/data-mutations.md` before writing any code that creates, updates or deletes data. Writes go through Drizzle helpers in `src/data/`, and are triggered only by Server Actions in files named `actions.ts`. Actions take a typed object (never `FormData`) and validate every parameter with Zod.
-
-## Authentication standards
-
-Read `docs/auth.md` before writing any code that touches authentication. The app uses Clerk exclusively: routes are protected in `src/proxy.ts`, and pages, data helpers and Server Actions each resolve the user with `await auth()` (never from client-supplied ids).
+- `docs/auth.md` — Read before writing any code that touches authentication. The app uses Clerk exclusively: routes are protected in `src/proxy.ts`, and pages, data helpers and Server Actions each resolve the user with `await auth()` (never from client-supplied ids).
+- `docs/data-mutations.md` — Read before writing any code that creates, updates or deletes data. Writes go through Drizzle helpers in `src/data/`, and are triggered only by Server Actions in files named `actions.ts`. Actions take a typed object (never `FormData`) and validate every parameter with Zod.
+- `docs/fetching-data.md` — Read before writing any code that reads data. All data is fetched in Server Components via Drizzle helpers in `src/data/` (no raw SQL, no route handlers or client-side fetching), and users may only access their own data.
+- `docs/routing.md` — Read before adding or changing pages, routes, links or navigation. Every app page lives under `src/app/dashboard/`, which `src/proxy.ts` protects with Clerk.
+- `docs/ui.md` — Read before writing any UI code. Only shadcn/ui components may be used; custom components are NOT permitted.
 
 ## Next.js version caveat
 
